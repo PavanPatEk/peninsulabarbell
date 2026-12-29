@@ -24,7 +24,8 @@ const memberships = [
 
 const EMAIL = 'adrianggar1@gmail.com';
 const INSTAGRAM_DM = 'https://ig.me/m/peninsulabarbellssf';
-const DIRECTIONS = 'https://www.google.com/maps/place/233+S+Maple+Ave+%2339,+South+San+Francisco,+CA+94080';
+// The gym's own Google Maps profile, by its Google place ID, so it never opens just the building
+const GOOGLE_MAPS = 'https://www.google.com/maps/search/?api=1&query=Peninsula%20Barbell&query_place_id=ChIJq2wZtn15j4ARNSQltxD6em4';
 
 // Phones open their own mail app. Computers open Gmail. The message is already started either way.
 const onPhone = window.matchMedia('(pointer: coarse)').matches;
@@ -96,7 +97,7 @@ function GymMap() {
   }, []);
   if (!online) return <p className="map no-map">You're offline. The map will show when you're back online.</p>;
   return (
-    <iframe className="map" title="Map to Peninsula Barbell" loading="lazy" allowFullScreen src="https://maps.google.com/maps?width=100%25&height=600&hl=en&q=233%20S%20Maple%20Ave%20%2339,%20South%20San%20Francisco,%20CA%2094080&t=&z=15&ie=UTF8&iwloc=B&output=embed"></iframe>
+    <iframe className="map" title="Map to Peninsula Barbell" loading="lazy" allowFullScreen src="https://maps.google.com/maps?cid=7960950241029858357&hl=en&z=15&output=embed"></iframe>
   );
 }
 
@@ -158,7 +159,7 @@ function App() {
             <h2>Find us</h2>
             <address>233 S Maple Ave #39<br />South San Francisco, CA 94080</address>
             <div className="links">
-              <a href={DIRECTIONS} target="_blank" rel="noreferrer"><FaMapMarkerAlt aria-hidden="true" />Get directions</a>
+              <a href={GOOGLE_MAPS} target="_blank" rel="noreferrer"><FaMapMarkerAlt aria-hidden="true" />Get directions</a>
               <a {...question}><FaEnvelope aria-hidden="true" />Ask a question</a>
               <a href="https://instagram.com/peninsulabarbellssf" target="_blank" rel="noreferrer"><SiInstagram aria-hidden="true" />@peninsulabarbellssf</a>
             </div>
