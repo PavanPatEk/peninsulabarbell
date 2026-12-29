@@ -23,6 +23,7 @@ const memberships = [
 ];
 
 const EMAIL = 'adrianggar1@gmail.com';
+const INSTAGRAM_DM = 'https://ig.me/m/peninsulabarbellssf';
 const DIRECTIONS = 'https://www.google.com/maps/place/233+S+Maple+Ave+%2339,+South+San+Francisco,+CA+94080';
 
 // Phones open their own mail app. Computers open Gmail. The message is already started either way.
@@ -115,11 +116,15 @@ function App() {
             ))}
           </ul>
           <p className="discounts">Students, military, and duos signing up together get a discount.</p>
-          <a {...join} className="button red">Email us to join</a>
+          <div className="buttons">
+            <a href={INSTAGRAM_DM} target="_blank" rel="noreferrer" className="button red">Message us on Instagram</a>
+            <a {...join} className="button">Email us to join</a>
+          </div>
         </section>
 
         <section className="photos">
           <h2>Inside the gym</h2>
+          <p>Members train and compete together, and the gym hosts events like The Cook Out, a mock powerlifting meet held in July 2026.</p>
           <div className="gallery">
             {photos.map((p, i) => (
               <button key={p.name} className="photo" onClick={() => setOpenPhoto(i)} aria-label={`Open photo: ${p.alt}`}>
