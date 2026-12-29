@@ -2,10 +2,52 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/x-icon" href="/favicon.ico" /> 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Peninsula Barbell</title>
+    <meta name="description" content="Private powerlifting gym in South San Francisco with 24/7 access. Day passes are $25 and memberships start at $115 a month with autopay." />
+    <meta name="theme-color" content="#000000" />
+
+    <link rel="icon" type="image/png" href="/favicon.png?v=2" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
+
+    <!-- What people see when the link is shared -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Peninsula Barbell" />
+    <meta property="og:title" content="Peninsula Barbell" />
+    <meta property="og:description" content="Private powerlifting gym in South San Francisco with 24/7 access." />
+    <meta property="og:url" content="https://peninsulabarbell.com/" />
+    <meta property="og:image" content="https://peninsulabarbell.com/share.jpg?v=2" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1024" />
+    <meta property="og:image:height" content="1024" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:image" content="https://peninsulabarbell.com/share.jpg?v=2" />
+
+    <link rel="preload" as="image" href="/hero-phone.webp" media="(max-width: 699px)" />
+    <link rel="preload" as="image" href="/hero-wide.webp" media="(min-width: 700px)" />
+
+    <!-- Helps Google show the gym's address and prices -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ExerciseGym",
+        "name": "Peninsula Barbell",
+        "url": "https://peninsulabarbell.com/",
+        "logo": "https://peninsulabarbell.com/share.jpg",
+        "image": "https://peninsulabarbell.com/hero-wide.webp",
+        "email": "adrianggar1@gmail.com",
+        "priceRange": "$25 - $1,180",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "233 S Maple Ave #39",
+          "addressLocality": "South San Francisco",
+          "addressRegion": "CA",
+          "postalCode": "94080",
+          "addressCountry": "US"
+        },
+        "sameAs": ["https://www.instagram.com/peninsulabarbellssf/"]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

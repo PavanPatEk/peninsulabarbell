@@ -1,149 +1,150 @@
-import React, { useState, useEffect, useCallback, useRef } from 'react';
-import { SiGmail, SiInstagram } from 'react-icons/si';
-import { FaMapMarkerAlt } from 'react-icons/fa';
-import './App.css'; 
+import { useState, useEffect, useRef } from 'react';
+import { SiInstagram } from 'react-icons/si';
+import { FaMapMarkerAlt, FaEnvelope } from 'react-icons/fa';
+import '@fontsource-variable/archivo/wdth.css';
+import './App.css';
 
-const galleryImages = [
-  'dog1.jpg', 'gym1.jpg', 'gym2.jpg', 'Squat1.jpg', 'Squat2.jpg', 'group1.jpg', 'groupdeadlifting.jpg'
+// Each photo has a small version for the page (name-small.webp) and a full one (name.webp)
+const photos = [
+  { name: 'dog1', w: 660, h: 880, alt: 'The gym mascot, a black puppy, sitting on a red 25 kg plate' },
+  { name: 'Squat2', w: 1920, h: 1080, alt: 'A lifter at the bottom of a squat with spotters on both sides' },
+  { name: 'gym2', w: 480, h: 640, alt: 'A red 25 kg Peninsula Barbell plate on a bar' },
+  { name: 'group1', w: 1915, h: 1077, alt: 'Three members smiling in front of the graffiti wall' },
+  { name: 'groupdeadlifting', w: 1915, h: 1077, alt: 'Members watching a deadlift' },
+  { name: 'gym1', w: 781, h: 799, alt: 'The gym floor from above, with racks, benches and a graffiti wall' },
+  { name: 'Squat1', w: 1024, h: 1365, alt: 'A lifter getting ready to squat with two spotters' },
 ];
 
-function App() {
-  const [currentIndex, setCurrentIndex] = useState(null);
-  const [animateMemberships, setAnimateMemberships] = useState(false);
-  const membershipSectionRef = useRef(null);
+const memberships = [
+  { name: 'Day pass', price: '$25', note: 'By appointment only' },
+  { name: '1 month', price: '$130', note: '$115 a month with autopay (2-month minimum)' },
+  { name: '6 months', price: '$650', note: 'About $108 a month. Paid in full, no setup fees' },
+  { name: '12 months', price: '$1,180', note: 'About $98 a month. Paid in full', best: true },
+];
 
-  const showNext = useCallback(() => {
-    setCurrentIndex((prev) => (prev + 1) % galleryImages.length);
-  }, []);
+const EMAIL = 'adrianggar1@gmail.com';
+const DIRECTIONS = 'https://www.google.com/maps/place/233+S+Maple+Ave+%2339,+South+San+Francisco,+CA+94080';
 
-  const showPrev = useCallback(() => {
-    setCurrentIndex((prev) => (prev - 1 + galleryImages.length) % galleryImages.length);
-  }, []);
+// Phones open their own mail app. Computers open Gmail. The message is already started either way.
+const onPhone = window.matchMedia('(pointer: coarse)').matches;
+function email(subject, body) {
+  const s = encodeURIComponent(subject), b = encodeURIComponent(body);
+  return onPhone
+    ? { href: `mailto:${EMAIL}?subject=${s}&body=${b}` }
+    : { href: `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}&su=${s}&body=${b}`, target: '_blank', rel: 'noopener noreferrer' };
+}
+const dayPass = email('Day pass', "Hi! I'd like to book a day pass.\n\nDay and time that work for me: ");
+const join = email('Membership', "Hi! I'd like to join Peninsula Barbell.\n\nMembership I want: ");
+const question = email('Question about the gym', 'Hi! ');
 
-  // Animation Observer for Membership Cards
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setAnimateMemberships(true);
-          observer.unobserve(entry.target); // Only animate once for a clean look
-        }
-      },
-      { threshold: 0.2 } // Trigger when 20% of the section is visible
-    );
-
-    if (membershipSectionRef.current) {
-      observer.observe(membershipSectionRef.current);
-    }
-
-    return () => observer.disconnect();
-  }, []);
+// Full-screen photos: swipe on a phone, arrows or arrow keys on a computer
+function PhotoViewer({ start, onClose }) {
+  const dialog = useRef(null);
+  const strip = useRef(null);
 
   useEffect(() => {
-    if (currentIndex === null) return;
-
-    const handleKeyDown = (e) => {
-      if (e.key === 'ArrowRight') showNext();
-      if (e.key === 'ArrowLeft') showPrev();
-      if (e.key === 'Escape') setCurrentIndex(null);
-    };
-
-    const handleWheel = (e) => {
-      e.preventDefault(); 
-      if (e.deltaY > 0 || e.deltaX > 0) showNext();
-      else showPrev();
-    };
-
-    window.addEventListener('keydown', handleKeyDown);
-    window.addEventListener('wheel', handleWheel, { passive: false });
-    document.body.style.overflow = 'hidden'; 
-
+    const d = dialog.current;
+    d.showModal();
+    strip.current.scrollTo({ left: start * strip.current.clientWidth, behavior: 'instant' });
+    document.documentElement.style.overflow = 'hidden';
     return () => {
-      window.removeEventListener('keydown', handleKeyDown);
-      window.removeEventListener('wheel', handleWheel);
-      document.body.style.overflow = 'auto'; 
+      document.documentElement.style.overflow = '';
+      d.close();
     };
-  }, [currentIndex, showNext, showPrev]);
+  }, [start]);
+
+  const move = (step) => {
+    const s = strip.current;
+    const next = (Math.round(s.scrollLeft / s.clientWidth) + step + photos.length) % photos.length;
+    s.scrollTo({ left: next * s.clientWidth });
+  };
+
+  const onKeyDown = (e) => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    e.preventDefault();
+    move(e.key === 'ArrowRight' ? 1 : -1);
+  };
+
+  return (
+    <dialog ref={dialog} className="viewer" aria-label="Gym photos" onCancel={onClose} onKeyDown={onKeyDown}>
+      <div className="viewer-strip" ref={strip}>
+        {photos.map((p) => (
+          <div className="viewer-slide" key={p.name} onClick={onClose}>
+            <img src={`/${p.name}.webp`} alt={p.alt} width={p.w} height={p.h} loading="lazy" onClick={(e) => e.stopPropagation()} />
+          </div>
+        ))}
+      </div>
+      <button className="viewer-button close" onClick={onClose} aria-label="Close photos">✕</button>
+      <button className="viewer-button prev" onClick={() => move(-1)} aria-label="Previous photo">❮</button>
+      <button className="viewer-button next" onClick={() => move(1)} aria-label="Next photo">❯</button>
+    </dialog>
+  );
+}
+
+function App() {
+  const [openPhoto, setOpenPhoto] = useState(null);
 
   return (
     <>
-<header className="header">
-  <div className="brand">
-    <img src="/pb-logo.png" alt="Peninsula Barbell Logo" className="logo-hover" />
-  </div>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#gallery">Gallery</a>
-    <a href="#memberships">Memberships</a>
-    <a href="https://www.equaldist.com/">Merch</a>
-    <a href="#contact">Contact</a>
-  </nav>
-</header>
-
-      <section className="hero" id="home">
-        <div className="hero-content">
-          <div className="hero-title">HIT YOUR PB'S <br /> @ PENINSULA BARBELL</div>
-          <div className="hero-features">
-            <span>Powerlifting Equipment</span><span className="dot">•</span>
-            <span>24/7 Access</span><span className="dot">•</span>
-            <span>Amazing Community</span>
-          </div>
-        </div>
-      </section>
-
-      <section className="section" id="gallery">
-        <div className="section-title">OUR COMMUNITY</div>
-        <div className="section-text">Check out our mascot, gym, and community!</div>
-        <div className="horizontal-gallery-wrapper">
-          <div className="horizontal-scroll-container">
-            {galleryImages.map((img, index) => (
-              <img key={index} src={img} className="gallery-item" onClick={() => setCurrentIndex(index)} />
-            ))}
-          </div>
-        </div>
-
-        {currentIndex !== null && (
-          <div className="lightbox-overlay" onClick={() => setCurrentIndex(null)}>
-            <div className="lightbox-content">
-              <img src={galleryImages[currentIndex]} className="lightbox-image" onClick={(e) => e.stopPropagation()} />
+      <main>
+        <section className="hero">
+          <picture>
+            <source media="(min-width: 700px)" srcSet="/hero-wide.webp" />
+            <img className="hero-photo" src="/hero-phone.webp" alt="" fetchPriority="high" />
+          </picture>
+          <img src="/patch.webp" alt="Peninsula Barbell logo" className="hero-logo" width="400" height="400" />
+          <div className="hero-content">
+            <h1>Hit your PB's @ Peninsula Barbell</h1>
+            <p>Private powerlifting gym in South San Francisco with 24/7 access.</p>
+            <div className="buttons">
+              <a {...dayPass} className="button red">Book a $25 day pass</a>
+              <a href="#prices" className="button">See prices</a>
             </div>
           </div>
-        )}
-      </section>
+        </section>
 
-      {/* MEMBERSHIP SECTION WITH ANIMATION REF */}
-      <section className="section dark" id="memberships" ref={membershipSectionRef}>
-        <div className="section-title">MEMBERSHIP OPTIONS</div>
-        <div className="section-text">
-          Discounts available to students, military, and sign ups for duos.<br />
-          Autopay requires a minimum 2-month commitment.
-        </div>
-        <div className={`memberships-grid ${animateMemberships ? 'slide-in' : ''}`}>
-          <div className="membership-card"><h3>Day Pass</h3><div className="price">$25</div><ul><li>1 Day Use</li><li>By appointment only</li></ul></div>
-          <div className="membership-card"><h3>1 Month</h3><div className="price">$130</div><ul><li>Standard Monthly</li><li>$115/mo with Autopay</li></ul></div>
-          <div className="membership-card"><h3>6 Months</h3><div className="price">$650</div><ul><li>Paid in full</li><li>No setup fees</li></ul></div>
-          <div className="membership-card"><h3>12 Months</h3><div className="price">$1180</div><ul><li>Paid in full</li><li>Best value overall</li></ul></div>
-        </div>
-      </section>
+        <section className="section" id="prices">
+          <h2>Prices</h2>
+          <ul className="prices">
+            {memberships.map((m) => (
+              <li key={m.name} className={m.best ? 'best' : undefined}>
+                <h3>{m.name}{m.best && <span className="tag">Best value</span>}</h3>
+                <strong>{m.price}</strong>
+                <p>{m.note}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="discounts">Students, military, and duos signing up together get a discount.</p>
+          <a {...join} className="button red">Email us to join</a>
+        </section>
 
-      <section className="section" id="contact">
-        <div className="section-title">CONTACT US</div>
-        <div className="contact-grid">
-          <a href="https://mail.google.com/mail/?view=cm&fs=1&to=adrianggar1@gmail.com" target="_blank" rel="noopener noreferrer" className="brand-card gmail"><SiGmail className="brand-icon" /><span>EMAIL US</span></a>
-          <a href="https://instagram.com/peninsulabarbellssf" target="_blank" rel="noreferrer" className="brand-card instagram"><SiInstagram className="brand-icon" /><span>FOLLOW US</span></a>
-        </div>
-        <div className="map-container">
-          <iframe title="Peninsula Barbell Location" src="https://maps.google.com/maps?width=100%25&height=600&hl=en&q=233%20S%20Maple%20Ave%20%2339,%20South%20San%20Francisco,%20CA%2094080&t=&z=15&ie=UTF8&iwloc=B&output=embed" width="100%" height="350" style={{ border: 0, borderRadius: '12px' }} allowFullScreen="" loading="lazy"></iframe>
-        </div>
-        <div className="section-text" style={{ marginTop: '20px' }}>
-          <a href="https://www.google.com/maps/place/233+S+Maple+Ave+%2339,+South+San+Francisco,+CA+94080" target="_blank" rel="noreferrer" className="address-link"><FaMapMarkerAlt className="pin-icon" />233 S Maple Ave #39, South San Francisco, CA 94080</a>
-        </div>
-      </section>
-      
-      <footer>
-        <img src="/pb-logo.png" alt="Peninsula Barbell Logo" className="footer-logo" />
-        <div className="footer-info">© Peninsula Barbell SSF All Rights Reserved. <br />Website Created By: Pavan</div>
-      </footer>
+        <section className="photos">
+          <h2>Inside the gym</h2>
+          <div className="gallery">
+            {photos.map((p, i) => (
+              <button key={p.name} className="photo" onClick={() => setOpenPhoto(i)} aria-label={`Open photo: ${p.alt}`}>
+                <img src={`/${p.name}-small.webp`} alt="" width={p.w} height={p.h} loading="lazy" decoding="async" />
+              </button>
+            ))}
+          </div>
+          {openPhoto !== null && <PhotoViewer start={openPhoto} onClose={() => setOpenPhoto(null)} />}
+        </section>
+
+        <section className="section visit">
+          <div>
+            <h2>Find us</h2>
+            <address>233 S Maple Ave #39<br />South San Francisco, CA 94080</address>
+            <div className="links">
+              <a href={DIRECTIONS} target="_blank" rel="noreferrer"><FaMapMarkerAlt aria-hidden="true" />Get directions</a>
+              <a {...question}><FaEnvelope aria-hidden="true" />Ask a question</a>
+              <a href="https://instagram.com/peninsulabarbellssf" target="_blank" rel="noreferrer"><SiInstagram aria-hidden="true" />@peninsulabarbellssf</a>
+            </div>
+          </div>
+          <iframe className="map" title="Map to Peninsula Barbell" loading="lazy" allowFullScreen src="https://maps.google.com/maps?width=100%25&height=600&hl=en&q=233%20S%20Maple%20Ave%20%2339,%20South%20San%20Francisco,%20CA%2094080&t=&z=15&ie=UTF8&iwloc=B&output=embed"></iframe>
+        </section>
+      </main>
+
+      <footer>© Peninsula Barbell SSF. All rights reserved. <span>Website created by Pavan</span></footer>
     </>
   );
 }
