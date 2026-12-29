@@ -48,9 +48,39 @@
         "sameAs": ["https://www.instagram.com/peninsulabarbellssf/"]
       }
     </script>
+    <!-- Loading screen: three red plates a side, then boom. It runs on CSS alone, so it always gets out of the way. -->
+    <style>
+      html { overflow-x: clip; background: #0e0e0f; }
+      #loader { position: fixed; inset: 0; z-index: 100; display: grid; place-content: center; justify-items: center; overflow: hidden; background: #0e0e0f; color: #fff; cursor: pointer; animation: loader-out .4s 2.12s cubic-bezier(.5, 0, .9, .5) forwards; }
+      #loader svg { display: block; width: min(110vw, 1000px); height: auto; overflow: visible; animation: lift .62s 1.62s both; }
+      #loader .bar { animation: clank .16s .56s, clank .16s 1.01s, clank .16s 1.46s; }
+      #loader .p { animation: on-left .28s cubic-bezier(.5, 0, .9, .6) both; }
+      #loader .r { animation-name: on-right; }
+      #loader .n1 { animation-delay: .3s; } #loader .n2 { animation-delay: .75s; } #loader .n3 { animation-delay: 1.2s; }
+      #loader .kg { fill: #fff; font: 800 25px system-ui, sans-serif; text-anchor: middle; dominant-baseline: central; }
+      #loader .total { position: relative; height: 1.1em; margin-top: 28px; font: 800 clamp(2.4rem, 11vw, 4.6rem)/1.1 'Archivo Variable', system-ui, sans-serif; font-stretch: 118%; text-align: center; }
+      #loader .total span { position: absolute; inset: 0 -50vw; opacity: 0; animation: show .45s; }
+      #loader .total span:nth-child(1) { animation-delay: .57s; } #loader .total span:nth-child(2) { animation-delay: 1.02s; }
+      #loader .total span:nth-child(3) { animation: pop-in .2s 1.47s both; }
+      #root { animation: boom .5s 2.12s both; }
+      @keyframes on-left { from { transform: translateX(-560px); opacity: 0; } 1% { opacity: 1; } }
+      @keyframes on-right { from { transform: translateX(560px); opacity: 0; } 1% { opacity: 1; } }
+      @keyframes clank { 40% { transform: translateY(7px); } }
+      @keyframes show { 0%, 100% { opacity: 1; } }
+      @keyframes pop-in { from { opacity: 0; transform: scale(1.5); } to { opacity: 1; } }
+      @keyframes lift { 0% { transform: none; } 45% { transform: translateY(-70px); animation-timing-function: cubic-bezier(.7, 0, 1, .6); } 80% { transform: translateY(16px); } 100% { transform: none; } }
+      @keyframes loader-out { 0% { transform: none; opacity: 1; } 60% { opacity: 1; } 100% { transform: scale(5); opacity: 0; visibility: hidden; } }
+      @keyframes boom { 0% { transform: scale(1.12); } 45% { transform: translate(-7px, 9px); } 60% { transform: translate(6px, -6px); } 78% { transform: translate(-3px, 3px); } 100% { transform: none; } }
+      @media (prefers-reduced-motion: reduce) { #loader { display: none; } #root { animation: none; } }
+    </style>
   </head>
   <body>
+    <div id="loader" role="status" aria-label="Loading" onclick="this.remove()">
+      <svg viewBox="0 0 760 360" aria-hidden="true"><g class="bar"><rect x="250" y="174" width="260" height="12" fill="#b9b9be"/><rect x="60" y="168" width="196" height="24" rx="4" fill="#d5d5da"/><rect x="504" y="168" width="196" height="24" rx="4" fill="#d5d5da"/><rect x="252" y="152" width="14" height="56" rx="4" fill="#8d8d93"/><rect x="494" y="152" width="14" height="56" rx="4" fill="#8d8d93"/><g class="p l n1"><rect x="214" y="30" width="38" height="300" rx="9" fill="#d9151c"/><rect x="214" y="30" width="9" height="300" rx="4.5" fill="#f2474c"/><rect x="243" y="30" width="9" height="300" rx="4.5" fill="#a30d13"/><text x="233" y="104" transform="rotate(-90 233 104)" class="kg">25 KG</text></g><g class="p r n1"><rect x="508" y="30" width="38" height="300" rx="9" fill="#d9151c"/><rect x="508" y="30" width="9" height="300" rx="4.5" fill="#f2474c"/><rect x="537" y="30" width="9" height="300" rx="4.5" fill="#a30d13"/><text x="527" y="104" transform="rotate(-90 527 104)" class="kg">25 KG</text></g><g class="p l n2"><rect x="176" y="30" width="38" height="300" rx="9" fill="#d9151c"/><rect x="176" y="30" width="9" height="300" rx="4.5" fill="#f2474c"/><rect x="205" y="30" width="9" height="300" rx="4.5" fill="#a30d13"/><text x="195" y="104" transform="rotate(-90 195 104)" class="kg">25 KG</text></g><g class="p r n2"><rect x="546" y="30" width="38" height="300" rx="9" fill="#d9151c"/><rect x="546" y="30" width="9" height="300" rx="4.5" fill="#f2474c"/><rect x="575" y="30" width="9" height="300" rx="4.5" fill="#a30d13"/><text x="565" y="104" transform="rotate(-90 565 104)" class="kg">25 KG</text></g><g class="p l n3"><rect x="138" y="30" width="38" height="300" rx="9" fill="#d9151c"/><rect x="138" y="30" width="9" height="300" rx="4.5" fill="#f2474c"/><rect x="167" y="30" width="9" height="300" rx="4.5" fill="#a30d13"/><text x="157" y="104" transform="rotate(-90 157 104)" class="kg">25 KG</text></g><g class="p r n3"><rect x="584" y="30" width="38" height="300" rx="9" fill="#d9151c"/><rect x="584" y="30" width="9" height="300" rx="4.5" fill="#f2474c"/><rect x="613" y="30" width="9" height="300" rx="4.5" fill="#a30d13"/><text x="603" y="104" transform="rotate(-90 603 104)" class="kg">25 KG</text></g></g></svg>
+      <div class="total" aria-hidden="true"><span>70 kg</span><span>120 kg</span><span>170 kg</span></div>
+    </div>
     <div id="root"></div>
+    <script>document.getElementById('loader').addEventListener('animationend', function (e) { if (e.target === this) this.remove(); });</script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
