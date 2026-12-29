@@ -8,9 +8,9 @@ import './App.css';
 const photos = [
   { name: 'dog1', w: 660, h: 880, alt: 'The gym mascot, a black puppy, sitting on a red 25 kg plate' },
   { name: 'Squat2', w: 1920, h: 1080, alt: 'A lifter at the bottom of a squat with spotters on both sides' },
-  { name: 'gym2', w: 480, h: 640, alt: 'A red 25 kg Peninsula Barbell plate on a bar' },
   { name: 'group1', w: 1915, h: 1077, alt: 'Three members smiling in front of the graffiti wall' },
   { name: 'groupdeadlifting', w: 1915, h: 1077, alt: 'Members watching a deadlift' },
+  { name: 'gym2', w: 480, h: 640, alt: 'A red 25 kg Peninsula Barbell plate on a bar' },
   { name: 'gym1', w: 781, h: 799, alt: 'The gym floor from above, with racks, benches and a graffiti wall' },
   { name: 'Squat1', w: 1024, h: 1365, alt: 'A lifter getting ready to squat with two spotters' },
 ];
@@ -90,7 +90,7 @@ function App() {
       <main>
         <section className="hero">
           <picture>
-            <source media="(min-width: 700px)" srcSet="/hero-wide.webp" />
+            <source media="(min-width: 700px)" srcSet="/hero-wide.webp?v=2" />
             <img className="hero-photo" src="/hero-phone.webp" alt="" fetchPriority="high" />
           </picture>
           <img src="/patch.webp" alt="Peninsula Barbell logo" className="hero-logo" width="400" height="400" />
