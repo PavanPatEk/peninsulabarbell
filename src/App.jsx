@@ -82,6 +82,24 @@ function PhotoViewer({ start, onClose }) {
   );
 }
 
+// The map comes from Google, so it needs internet. Without it, show a note in its place.
+function GymMap() {
+  const [online, setOnline] = useState(navigator.onLine);
+  useEffect(() => {
+    const update = () => setOnline(navigator.onLine);
+    window.addEventListener('online', update);
+    window.addEventListener('offline', update);
+    return () => {
+      window.removeEventListener('online', update);
+      window.removeEventListener('offline', update);
+    };
+  }, []);
+  if (!online) return <p className="map no-map">You're offline. The map will show when you're back online.</p>;
+  return (
+    <iframe className="map" title="Map to Peninsula Barbell" loading="lazy" allowFullScreen src="https://maps.google.com/maps?width=100%25&height=600&hl=en&q=233%20S%20Maple%20Ave%20%2339,%20South%20San%20Francisco,%20CA%2094080&t=&z=15&ie=UTF8&iwloc=B&output=embed"></iframe>
+  );
+}
+
 function App() {
   const [openPhoto, setOpenPhoto] = useState(null);
 
@@ -145,7 +163,7 @@ function App() {
               <a href="https://instagram.com/peninsulabarbellssf" target="_blank" rel="noreferrer"><SiInstagram aria-hidden="true" />@peninsulabarbellssf</a>
             </div>
           </div>
-          <iframe className="map" title="Map to Peninsula Barbell" loading="lazy" allowFullScreen src="https://maps.google.com/maps?width=100%25&height=600&hl=en&q=233%20S%20Maple%20Ave%20%2339,%20South%20San%20Francisco,%20CA%2094080&t=&z=15&ie=UTF8&iwloc=B&output=embed"></iframe>
+          <GymMap />
         </section>
       </main>
 
