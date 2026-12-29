@@ -50,7 +50,7 @@ h2 { font-size: clamp(2rem, 9vw, 3.4rem); }
 .photos { padding: 16px 0 24px; }
 .photos h2, .photos p { padding: 0 var(--edge); }
 .photos p { max-width: 42em; margin-top: 14px; text-wrap: pretty; }
-.gallery { display: flex; gap: 10px; margin-top: 22px; padding: 0 var(--edge); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--edge); overscroll-behavior-x: contain; scrollbar-width: none; }
+.gallery { display: flex; gap: 10px; margin-top: 22px; padding: 0 var(--edge); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--edge); overscroll-behavior-x: contain; }
 .gallery::-webkit-scrollbar { display: none; }
 .photo { flex: 0 0 auto; width: 78vw; aspect-ratio: 4 / 5; padding: 0; border: 0; border-radius: 12px; overflow: hidden; background: #1c1c1e; scroll-snap-align: start; cursor: pointer; }
 .photo img { width: 100%; height: 100%; object-fit: cover; }
@@ -90,13 +90,21 @@ footer span { display: block; }
   .prices { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   .prices li, .prices .best { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin: 0; padding: 1.75rem; border: 1px solid var(--line); border-radius: 14px; }
   .prices strong { font-size: 3rem; }
-  .gallery { display: grid; grid-template-columns: repeat(12, 1fr); grid-auto-rows: 31vw; overflow: visible; }
-  .photo { width: auto; aspect-ratio: auto; grid-column: span 4; }
-  .photo:nth-child(2) { grid-column: span 8; }
-  .photo:nth-child(3), .photo:nth-child(4) { grid-column: span 6; }
+  .gallery { gap: 16px; padding-bottom: 26px; scroll-snap-type: x proximity; }
+  .photo { width: auto; height: clamp(320px, 46vh, 560px); aspect-ratio: auto; }
+  .photo img { width: auto; max-width: none; }
+  /* The slider bar under the photos */
+  .gallery::-webkit-scrollbar { display: block; height: 14px; }
+  .gallery::-webkit-scrollbar-track { margin: 0 var(--edge); border-radius: 10px; background: #232326; }
+  .gallery::-webkit-scrollbar-thumb { border: 3px solid #232326; border-radius: 10px; background: #a5a5aa; }
+  .gallery::-webkit-scrollbar-thumb:hover { background: #fff; }
   .visit { display: grid; grid-template-columns: 1fr 1.6fr; gap: 4vw; }
   .map { height: 100%; min-height: 24rem; margin: 0; }
   footer { display: flex; justify-content: space-between; }
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  .gallery { scrollbar-color: #a5a5aa #232326; }
 }
 
 /* Computers: everything runs the full width, and text grows with the screen */
